@@ -10,9 +10,11 @@ let items = [
 const listElement = document.querySelector(".to-do__list");
 const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
+const tasksStorageKey = "to-do-tasks";
 
 function loadTasks() {
-  return items;
+  const savedTasks = localStorage.getItem(tasksStorageKey);
+  return savedTasks === null ? items : JSON.parse(savedTasks);
 }
 
 function createItem(item) {
@@ -28,12 +30,32 @@ function createItem(item) {
 }
 
 function getTasksFromDOM() {
+  const itemsNamesElements = listElement.querySelectorAll(".to-do__item-text");
+  const tasks = [];
 
+  itemsNamesElements.forEach((textElement) => {
+    tasks.push(textElement.textContent);
+  });
+
+  return tasks;
 }
 
 function saveTasks(tasks) {
-
+  localStorage.setItem(tasksStorageKey, JSON.stringify(tasks));
 }
+
+function handleFormSubmit(event) {
+  event.preventDefault();
+
+  const item = inputElement.value;
+  listElement.prepend(createItem(item));
+
+  items = getTasksFromDOM();
+  saveTasks(items);
+  inputElement.value = "";
+}
+
+formElement.addEventListener("submit", handleFormSubmit);
 
 items = loadTasks();
 items.forEach((item) => {
