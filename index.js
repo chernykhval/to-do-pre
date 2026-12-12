@@ -26,6 +26,14 @@ function createItem(item) {
   const editButton = clone.querySelector(".to-do__item-button_type_edit");
 
   textElement.textContent = item;
+
+  deleteButton.addEventListener("click", () => {
+    clone.remove();
+
+    const tasks = getTasksFromDOM();
+    saveTasks(tasks);
+  });
+
   return clone;
 }
 
